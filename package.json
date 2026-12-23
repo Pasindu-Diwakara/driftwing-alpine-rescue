@@ -1,0 +1,23 @@
+{
+  "name": "driftwing-alpine-rescue",
+  "version": "5.2.0",
+  "description": "A browser drone rescue game with a terrain-aware autopilot and replay-checked time trials.",
+  "author": "Pasindu Diwakara",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/verify-build.mjs && node scripts/dev.mjs",
+    "test": "node scripts/verify-build.mjs && node test-board.mjs",
+    "db:setup": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}

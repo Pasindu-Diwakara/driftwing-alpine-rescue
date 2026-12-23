@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Race the clock in Driftwing, a 24-mission drone rescue game by Pasindu Diwakara. Fly Amber Ridge and post your fastest time.">
+<meta property="og:title" content="Driftwing — Can you beat Amber Ridge?">
+<meta property="og:description" content="Pilot a rescue drone across 24 mountain missions and compete for the fastest finish.">
+<meta property="og:type" content="website"><title>Driftwing | Alpine Rescue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c25;color:#f3f8f6;font:15px Arial,sans-serif;overflow:hidden}body,main{display:flex;flex-direction:column;height:100dvh}header,footer,.row,button{display:flex;align-items:center}header,footer{justify-content:space-between;padding:0 3.3vw;background:#091c25}header{height:74px;flex:none}b{font-size:21px;font-weight:1000;letter-spacing:2px;font-style:italic}svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.logo{width:44px;height:34px;margin-right:10px}small,.tag,footer{font: bold 11px monospace;letter-spacing:1.6px;color:#afc4ca}small{border-left:1px solid #39505a;margin-left:22px;padding-left:22px}button{cursor:pointer;color:inherit;background:#ffffff09;border:1px solid #ffffff2b;border-radius:10px;height:40px;padding:0 11px;justify-content:center;gap:9px;font:bold 14px Arial}button:hover{background:#ffffff21}button:active{transform:scale(.97)}.tools{gap:10px}main{position:relative;min-height:0;flex:1;isolation:isolate}canvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1;touch-action:none}.hud{display:flex;justify-content:space-between;align-items:start;padding:3.3vw;color:#102b34;pointer-events:none}.tag{color:#36505a;letter-spacing:2px}h1{font-size:clamp(27px,3.2vw,56px);letter-spacing:-.05em;margin:7px 0 10px}.stat{gap:20px;font:bold 20px monospace}.stat span{display:flex;align-items:center;gap:8px}.stat svg{width:23px;height:23px}.mission{gap:8px;font-weight:bold;font-size:14px}.dot{height:9px;width:9px;border-radius:50%;border:1.7px solid}.lit{background:#ff682c}.dock{position:absolute;bottom:5%;align-self:center;display:flex;flex-direction:column;align-items:center;gap:14px}.launch{background:#ff753e;color:#0b1c23;height:54px;padding:0 30px;border:0;font-size:17px;box-shadow:0 6px 26px #ff752e30}.launch:hover{background:#ff905a}.switch{background:#0b212bf0;border-radius:30px;padding:0 17px;font-size:13px}.switch i{width:32px;border-radius:15px;background:#425761;padding:3px}.switch i:after{display:block;content:'';background:white;width:13px;height:13px;border-radius:50%}.on i{background:#129b8b}.on i:after{margin-left:auto}footer{height:55px;flex:none;font-size:11px;letter-spacing:1px;border-top:1px solid #ffffff18}kbd{border:1px solid #52646b;border-radius:5px;padding:4px 6px;color:white;margin-right:4px}footer span{margin-right:22px}dialog{color:white;background:#0c2530;max-width:min(420px,90vw);border:1px solid #ffffff30;border-radius:18px;padding:28px}dialog::backdrop{background:#05182199;backdrop-filter:blur(5px)}h2{margin:0;font-size:29px}p{line-height:1.6;color:#c5d9dc}dialog button{width:100%;margin-top:12px}[hidden]{display:none!important}#notice{color:white;text-shadow:0 1px 5px black;font-weight:bold;white-space:nowrap}
+@media(max-width:900px){small,footer span,.label{display:none}header{height:58px}b{font-size:16px}.logo{width:30px;margin-right:5px}.tools{gap:5px}.tools button{padding:7px;height:34px}.hud{padding:20px 14px}.stat{flex-direction:column;align-items:end;gap:5px;font-size:15px}.mission{font-size:12px}.tag{font-size:10px}footer{height:38px;font-size:9px}.dock{bottom:3%;gap:9px}.launch{height:45px}}
+@media(max-height:540px){header{height:49px}footer{display:none}.hud{padding:8px 20px}h1{font-size:22px;margin:2px 0}.dock{flex-direction:row;bottom:2%}.launch{height:40px}}
+
+#map{position:absolute;top:0;left:0;right:0;height:4px;background:#ffffff26}#progress{height:100%;background:#ff7742;transition:width .12s linear}
+#brief{font-size:13px;line-height:1.5;margin-top:6px;max-width:55vw;font-weight:600}
+#reserves{margin-top:8px;font:bold 13px monospace;letter-spacing:1px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:5px 0 13px}.grid button{display:block;margin:0;font-size:15px;height:50px;padding:2px}.grid button:disabled{opacity:.43;cursor:default}.grid button span{display:block;font-size:10px;color:#ffb650}.grid .selected{border-color:#ff753e}
+dialog{width:420px;max-height:90dvh}dialog p{font-size:14px}.mission{gap:5px}.dot{width:7px;height:7px}
+#boost{touch-action:none;background:#103544ed}#boost:active{background:#ff743e}#notice{font: bold 13px monospace;background:#071e2ae0;padding:8px 12px;border-radius:8px}
+@media(max-width:720px){#brief{font-size:11px}#reserves{font-size:10px}.dot{display:none}.tools{gap:4px}.tools button{font-size:12px}.hud{padding-top:12px}h1{font-size:23px}dialog{padding:18px}#notice{font-size:11px}.logo{width:24px}b{font-size:13px;letter-spacing:1px}}
+@media(max-height:540px){#brief{display:none}.dock{gap:5px}#notice{font-size:10px}.hud{padding-top:5px}}
+</style><link rel="stylesheet" href="menu.css"><body class="home">
+<header><div class="row"><svg class="logo" viewBox="0 0 48 36" style="fill:#ff773d;stroke:none"><path d="M0 4h18l8 9L35 4h13L25 31l-6-7 5-6H12l-4-5h12l-3-3H5Z"/></svg><b>DRIFTWING</b><small>RESCUE SIMULATOR</small></div>
+<div class="row tools"><button id="campaign">Missions</button><button id="sound" aria-label="Toggle sound"><svg><path d="M2 8h4l5-4v14l-5-4H2Z"/><path id="waves" d="m15 9 5 5m0-5-5 5"/></svg></button><button id="reset" aria-label="Pause menu" title="Pause menu"><svg><path d="M7 4v14M14 4v14"/></svg></button><button id="help"><svg><circle cx="10.5" cy="10.5" r="9"/><path d="M8 8a2.6 2.6 0 1 1 4 2l-1.5 1.5v1M10.5 16h.01"/></svg><span class="label">How to play</span></button></div></header>
+<main><canvas></canvas><div id="map"><div id="progress"></div></div><div class="hud"><div><div class="tag" id="sector"></div><h1 id="title"></h1><div class="row mission"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span id="rescued"></span></div><div id="brief"></div><select aria-label="Weather" id="weatherPick"><option value="Auto">Auto</option><option>Clear</option><option>Rain</option><option>Snow</option><option>Fog</option></select></div>
+<div><div class="row stat"><span><svg viewBox="0 0 26 22"><rect x="1" y="5" width="20" height="12" rx="2"/><path d="M24 9v4"/><rect id="charge" fill="currentColor" stroke="none" x="4" y="8" width="14" height="6"/></svg><strong id="battery"></strong></span><span><svg><circle cx="10.5" cy="11" r="8.5"/><path d="M10.5 6v5l3 2"/></svg><strong id="timer"></strong></span></div><div id="reserves"></div><div style="text-align:right"><span id="bank"></span></div></div></div>
+<div class="dock"><button id="finishGuide" hidden></button><div id="notice" hidden></div><button id="runRules"></button><button class="launch" id="launch"><svg style="fill:currentColor"><path d="M5 3v16l13-8Z"/></svg>Launch mission</button><div class="row tools"><button id="boost" hidden>⚡ Boost</button><button class="switch" id="pilot">AI autopilot <i></i></button></div></div></main>
+<footer><div><span><kbd>W A S D</kbd> Fly</span><span id="autoHint"><kbd id="autoKey">I</kbd> Autopilot</span><span><kbd>SHIFT</kbd> Boost</span><span><kbd>SPACE</kbd> Pause</span>Click or drag to fly</div><div>BY PASINDU DIWAKARA</div></footer>
+<section id="home" aria-label="Main menu">
+<div id="top"><div class="row"><svg class="logo" viewBox="0 0 48 36" style="fill:#ff773d;stroke:none"><path d="M0 4h18l8 9L35 4h13L25 31l-6-7 5-6H12l-4-5h12l-3-3H5Z"/></svg><div class="tag">RESCUE SIMULATOR</div></div>
+<div class="row tools"><button id="wallet">● 100 coins</button><button id="music" aria-label="Play music" title="Play music"><svg viewBox="0 0 24 24"><path d="M9 18V5.22-3v14M9 8l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/><path id="muteLine" d="M2 2l20 20"/></svg></button><button id="full" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></div>
+<svg id="aircraft" viewBox="0 0 800 390" aria-hidden="true">
+<defs>
+<linearGradient id="shell" x2=".25" y2="1"><stop stop-color="#fff7db"/><stop offset=".5" stop-color="#eef3ef"/><stop offset="1" stop-color="#7991a1"/></linearGradient>
+<linearGradient id="arm" x2="0" y2="1"><stop stop-color="#526d7c"/><stop offset=".4" stop-color="#1c3547"/><stop offset="1" stop-color="#061422"/></linearGradient>
+<radialGradient id="lens"><stop stop-color="#a1fcff"/><stop offset=".25" stop-color="#11769c"/><stop offset=".48" stop-color="#142430"/><stop offset=".8" stop-color="#030f1c"/><stop offset="1" stop-color="#698596"/></radialGradient>
+<g id="motor"><ellipse rx="115" ry="9" fill="#1c354844"/><ellipse rx="108" ry="5" fill="#1d2a3766" class="blade"/><path fill="url(#arm)" d="M-21 9h42l-4 40h-34Z"/><path fill="#fe7032" d="M-21 13h42v9h-42Z"/><path fill="url(#shell)" d="M-11 10l4-17H7l5 17Z"/><rect x="-12" y="39" width="24" height="4" fill="#85fff2"/></g>
+</defs>
+<g fill="url(#arm)"><path d="M407 170L267 96l-7 25 92 92M446 174l125-76 12 23-86 89"/><use href="#motor" transform="translate(264 80) scale(.78)"/><use href="#motor" transform="translate(576 85) scale(.78)"/>
+<path d="M481 210l115 113-19 15-143-107M302 205l-93 106 21 9 122-88"/><rect x="531" y="319" width="110" height="18" rx="8"/><rect x="163" y="308" width="110" height="16" rx="8"/>
+<path d="M352 197L118 134l-1 32 212 73 164-5 197-66-6-35-222 63Z"/><path fill="url(#shell)" d="M315 184l-190-54-6 14 176 65M510 180l169-48 3 12-162 61"/>
+<use href="#motor" transform="translate(120 118)"/><use href="#motor" transform="translate(682 118)"/>
+<path d="M244 174l63-46 176 2 70 42-48 72-142 19-90-37Z"/>
+<path fill="url(#shell)" d="M240 171l50-47 92-21 108 15 67 52-20 29-155-7-117 13Z"/>
+<path fill="#ff6a28" d="M372 105l58 5 29 85-51-2Z"/><path fill="#bf411b" d="M408 193l51 2-12 55-45 8Z"/>
+<path fill="#152d42" d="M275 168l18-22 76-10 12 29Z"/><path fill="#7ef4ff" d="M288 161l8-7 58-7 4 7Z"/>
+<path fill="#274154" d="M472 149l45 7 6 7-49-6ZM476 161l48 6 4 7-50-6Z"/>
+<rect x="300" y="219" width="111" height="81" rx="24"/><circle cx="347" cy="263" r="47" fill="#071623"/><circle cx="347" cy="263" r="39" fill="url(#lens)"/><circle cx="335" cy="250" r="6" fill="#defbff" opacity=".8"/>
+<path fill="#ff7740" d="M240 274l23 10 12-14-22-10ZM546 273l-22 11 14 15 22-11Z"/></g></svg>
+<div id="menu"><div id="brand">DRIFTWING</div><div id="sub">ALPINE RESCUE</div>
+<nav aria-label="Game">
+<button class="launch" id="play"><svg style="fill:currentColor"><path d="M5 3v16l13-8Z"/></svg><span id="playText">Start campaign</span><span style="margin-left:auto">›</span></button>
+<button id="difficulty"><svg viewBox="0 0 22 22"><path d="M2 17L9 5l4 7 3-5 5 10Z"/></svg>Difficulty <span id="tierName"></span></button>
+<button id="choose"><svg><path d="M2 5l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM8 2v15m6-12v15"/></svg>Mission select</button>
+<button id="garage"><svg viewBox="0 0 22 22"><path d="M2 19V7l9-5 9 5v12H2Zm4 0V9h10v10M6 12h10M6 15h10"/></svg>Drone garage</button>
+<button id="leaders"><svg viewBox="0 0 24 24"><path d="M6 3h12v5c0 9-12 9-12 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v5m-5 1h10"/></svg>Leaderboard</button>
+<button id="log"><svg><path d="M3 19v-7h3v7zm6 0V3h3v16zm6 0V8h3v11z"/></svg>Flight records</button>
+<button id="controls"><svg><rect x="1" y="4" width="19" height="14" rx="3"/><path d="M5 8h.1M9 8h.1M13 8h.1M16 8h.1M6 14h9"/></svg>Controls</button>
+<button id="settings"><svg><path d="M2 6h4m4 0h9M2 15h10m4 0h3"/><circle cx="8" cy="6" r="2.5"/><circle cx="14" cy="15" r="2.5"/></svg>Settings</button>
+</nav></div>
+<div id="bottom"><span id="complete"></span><span>PASINDU DIWAKARA &nbsp; / &nbsp; V5.2</span></div>
+</section>
+<dialog><h2></h2><p></p><button class="launch" id="ok"></button><button id="again">Restart mission</button><div class="extra"></div></dialog>
+<script src="game.js"></script><script src="fleet.js"></script><script src="menu.js"></script><script src="rank.js"></script></body></html>

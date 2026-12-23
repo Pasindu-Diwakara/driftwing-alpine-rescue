@@ -1,0 +1,25 @@
+// Verification is synchronous. No client code or arbitrary script is evaluated.
+export function verify(run){
+ const node={options:[{}],style:{},classList:{toggle(){},remove(){}},setAttribute(){}}
+ const $=()=>node,dialog={close(){}},prefs={assist:false}
+ const stats=()=>{},resize=()=>{},beep=()=>{},setWeather=()=>{}
+ let won=false
+ function end(value){mode='end';won=value}
+ /* simulation */
+ tier=run.tier;level=run.level;garage.model=run.model;garage.parts=run.parts
+ init();mode='fly'
+ if(run.ticks>limit*120)return false
+ let index=0
+ for(let tick=0;tick<run.ticks;tick++){
+  let input=run.moves[index]
+  if(input&&input[0]===tick){
+   let [,mask,gx,gy]=input
+   keys={a:mask&1,d:mask&2,w:mask&4,s:mask&8,shift:mask&16}
+   goal=gx===null?null:{x:gx,y:gy}
+   index++
+  }
+  step(1/120)
+  if(mode==='end')return won&&tick+1===run.ticks&&index===run.moves.length
+ }
+ return false
+}
