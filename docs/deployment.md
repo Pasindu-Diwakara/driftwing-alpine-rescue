@@ -1,4 +1,4 @@
-# Driftwing 5.2 · Vercel and Neon
+# Driftwing 5.3 · Vercel and Neon
 
 Use Vercel Hobby for a personal, non-commercial portfolio and Neon Free for the score database. Both plans have quotas. Check [Vercel Hobby](https://vercel.com/docs/plans/hobby) and [Neon pricing](https://neon.com/pricing) before launch. Review account usage after sharing the game. No paid add-on is required.
 
@@ -28,7 +28,7 @@ Use Vercel Hobby for a personal, non-commercial portfolio and Neon Free for the 
 
 ## 4 · Verify a real score
 
-Open Leaderboard → Challenge → 01 Amber Ridge. A fresh database shows “No times yet”. Finish the route and enter the green landing zone. Select Post time, then confirm the score appears under your generated callsign. Open the same production URL in another browser and check the same mission and difficulty. Relaxed mode and old local personal bests cannot submit scores.
+Open Leaderboard → Challenge → 01 Amber Ridge. A fresh database shows “No times yet”. Finish the route and enter the green landing zone. Select Post time, then confirm the score appears under your pilot name or generated callsign. Open the same production URL in another browser and check the same mission and difficulty. Relaxed mode and old local personal bests cannot submit scores.
 
 The first visit after idle may take a few seconds. Refresh scores if needed. Your standalone leaderboard starts empty. Browser identity, garage and progress are specific to the site address, so an existing player's saves on a different domain do not automatically transfer.
 

@@ -97,7 +97,8 @@ function settings(back){
  const slider=(id,name,val=prefs[id])=>'<label>'+name+' <output id="'+id+'Value">'+val+'%</output><input type="range" aria-label="'+name+'" id="'+id+'" min="0" max="100" value="'+val+'"></label>'
  const check=(id,name)=>'<label>'+name+'<input id="'+id+'" type="checkbox" '+(prefs[id]?'checked':'')+'></label>'
  const select=(id,name,items)=>'<label>'+name+'<select id="'+id+'">'+items.map(v=>'<option '+(prefs[id]===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'
- panel('Settings',slider('musicLevel','Music',prefs.music)+check('muted','Mute music')+select('track','Soundtrack',['First light','Night patrol'])+slider('effects','Sound effects')+select('weather','Weather',['Auto','Clear','Rain','Snow','Fog'])+select('quality','Graphics',['High','Performance'])+check('motion','Reduce motion')+check('assist','Relaxed autopilot')+'<button id="restore">Restore defaults</button>',back)
+ panel('Settings','<button id="editPilot">Pilot profile</button>'+slider('musicLevel','Music',prefs.music)+check('muted','Mute music')+select('track','Soundtrack',['First light','Night patrol'])+slider('effects','Sound effects')+select('weather','Weather',['Auto','Clear','Rain','Snow','Fog'])+select('quality','Graphics',['High','Performance'])+check('motion','Reduce motion')+check('assist','Relaxed autopilot')+'<button id="restore">Restore defaults</button>',back)
+ $('#editPilot').onclick=()=>pilotEditor(()=>settings(back))
  for(let field of dialog.querySelectorAll('input,select'))field.oninput=()=>{
   unlockAudio()
   let id=field.id==='musicLevel'?'music':field.id

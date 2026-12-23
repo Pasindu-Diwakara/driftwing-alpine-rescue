@@ -40,7 +40,7 @@ Visit [127.0.0.1:5173](http://127.0.0.1:5173) and choose **Start campaign**. The
 - **Challenge** adds a deadline and introduces moving hazards as the campaign progresses.
 - **Ace** ends on the first collision. Expect smaller target zones and stronger gusts.
 
-Timed runs disable autopilot. After landing, players can submit their time under a generated callsign. Each difficulty has separate progress. The four drones, six skins and upgrade levels are shared across modes.
+Timed runs disable autopilot. After landing, players can submit their time under a chosen pilot name or generated callsign. Each difficulty has separate progress. The four drones, six skins and upgrade levels are shared across modes.
 
 ## How a finish time is checked
 
@@ -80,3 +80,11 @@ The suite runs 192 autopilot scenarios and 48 scripted timed flights, then check
 The current build extracts named sections from the client source. Renaming or reordering functions can affect the server build. A useful follow-up is to extract physics into a shared module with explicit inputs and outputs.
 
 See [deployment notes](docs/deployment.md) for hosting the game with a persistent leaderboard.
+
+### Pilot profiles · v5.3
+
+Open Settings → Pilot profile to change your public name and avatar or restore your generated callsign. This updates all scores linked to this browser on this domain. Names are optional, allow up to 24 Unicode code points after normalization and have a basic profanity filter. A short ID helps distinguish identical names. Hover over a pilot to see the full public ID. Names are not verified accounts. Use a nickname for privacy. Clearing site data removes access to that browser identity.
+
+### Upgrade from v5.2
+
+Upload the contents of the extracted driftwing folder at the existing repository root. Keep the same production domain and DATABASE_URL. The production build creates driftwing_profiles alongside driftwing_scores. Existing scores keep their pilot IDs, times and rankings. To relabel a previous run, save your profile from the browser and domain that posted it. A new device gets a separate identity.

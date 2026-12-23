@@ -89,3 +89,15 @@ nav button.launch:hover,nav button.launch:focus-visible{background:#ffa86b}
 #race:disabled{background:#213d4b;color:#adc3cc}
 .submitBox{border-top:1px solid #ffffff20;margin-top:12px}
 @media(min-width:761px){nav button{height:clamp(34px,5.3vh,55px)}#sub{margin-bottom:3vh}}
+.pilotNote{display:block;color:#b9d3d9;line-height:1.5;margin-bottom:6px}
+#pilotName{box-sizing:border-box;cursor:text;display:block;width:100%;color:white;border:1px solid #638897;background:#071d29;border-radius:9px;padding:13px;font:16px system-ui}
+#pilotName:focus,.badges button:focus-visible{outline:2px solid #8debdc}
+.badges{display:grid;gap:6px;grid-template-columns:repeat(6,1fr);margin:5px 0 12px}
+.badges button{min-width:0;padding:0;height:clamp(36px,10vw,50px);font-size:clamp(19px,5vw,26px)}
+.badges button[aria-pressed=true]{border:2px solid #6ee9cd;background:#164a4d}
+#profileError{color:#ffb892;line-height:1.4}
+dialog:has(#pilotName) #ok{background:transparent;color:#bfd7dd;border:1px solid #ffffff30;margin-top:0;height:40px}
+.pilotCell,.ownID{overflow-wrap:anywhere}
+.pilotCell small{display:block;color:#98bbc3;font:11px monospace;margin-top:3px}
+#results td:nth-child(2){max-width:175px}
+@media(max-width:480px){#results table,#results td:last-child{font-size:11px}#results td:nth-child(2){max-width:26vw}}
